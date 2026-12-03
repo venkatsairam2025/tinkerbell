@@ -1,10 +1,10 @@
-FROM --platform=$BUILDPLATFORM alpine:3.23
-
-ARG TARGETOS
-ARG TARGETARCH
+FROM alpine:3.23
 
 # Install ipmitool needed for bmclib.
 RUN apk add --upgrade ipmitool=1.8.19-r1
+
+ARG TARGETOS
+ARG TARGETARCH
 
 COPY out/tinkerbell-${TARGETOS}-${TARGETARCH} /tinkerbell
 ENTRYPOINT [ "/tinkerbell" ]
